@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пошук друзів</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="notification" class="notification hidden"></div>
+
+    <div id="auth-section" class="auth-container">
+        <div class="auth-wrapper">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('signup', event)">Signup</button>
+                <button class="tab-btn" onclick="openTab('login', event)">Login</button>
+            </div>
+
+            <div id="signup" class="tab-content active">
+                <h2>Create an account</h2>
+                <form id="signupForm" novalidate>
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="firstName" placeholder="Enter first name">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="lastName" placeholder="Enter last name">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signupEmail" placeholder="example@mail.com">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="signupPassword" placeholder="Min 6 characters">
+                            <span class="eye-icon" onclick="togglePass('signupPassword', this)">Show</span>
+                        </div>
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="Repeat password">
+                            <span class="eye-icon" onclick="togglePass('confirmPassword', this)">Show</span>
+                        </div>
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" id="phone" placeholder="+380XXXXXXXXX">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="birthDate">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Sex</label>
+                        <select id="sex">
+                            <option value="">Select sex</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select id="country" onchange="updateCities()">
+                            <option value="">Select country</option>
+                            <option value="Ukraine">Ukraine</option>
+                            <option value="USA">USA</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <select id="city" disabled>
+                            <option value="">Select country first</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+                    <button type="submit" class="submit-btn">Signup</button>
+                </form>
+            </div>
+
+            <div id="login" class="tab-content">
+                <h2>Login here</h2>
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="loginUser" placeholder="Enter username">
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Enter password">
+                            <span class="eye-icon" onclick="togglePass('loginPassword', this)">Show</span>
+                        </div>
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="rememberMe" style="width: auto;">
+                        <label for="rememberMe" style="margin: 0;">Remember Me</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-section" class="app-container hidden">
+        <header>
+            <h1>Пошук друзів</h1>
+            <button id="logout-btn" class="logout-btn">Вийти</button>
+        </header>
+
+        <aside class="sidebar">
+            <div class="checkbox-group" style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                <input type="checkbox" id="friends-only" style="width: auto;">
+                <label for="friends-only" style="margin: 0; color: var(--primary-color); font-weight: bold; cursor: pointer;">Тільки друзі</label>
+            </div>
+
+            <div class="control-group">
+                <label for="search">Пошук (Ім'я, Локація, Email):</label>
+                <input type="text" id="search" placeholder="Введіть дані...">
+            </div>
+
+            <div class="control-group">
+                <label for="sort">Сортування:</label>
+                <select id="sort">
+                    <option value="none">Без сортування</option>
+                    <option value="name-asc">Ім'я (A-Z)</option>
+                    <option value="name-desc">Ім'я (Z-A)</option>
+                    <option value="age-asc">Вік (зростання)</option>
+                    <option value="age-desc">Вік (спадання)</option>
+                    <option value="reg-asc">Дата реєстрації (старіші)</option>
+                    <option value="reg-desc">Дата реєстрації (новіші)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="age-min">Вік (від):</label>
+                <input type="number" id="age-min" min="0" max="120" placeholder="0">
+                <label for="age-max">Вік (до):</label>
+                <input type="number" id="age-max" min="0" max="120" placeholder="120">
+            </div>
+
+            <div class="control-group">
+                <label for="year-min">Рік народження (від):</label>
+                <input type="number" id="year-min" min="1900" max="2024" placeholder="Напр. 1990">
+                <label for="year-max">Рік народження (до):</label>
+                <input type="number" id="year-max" min="1900" max="2024" placeholder="Напр. 2005">
+            </div>
+
+            <button id="reset-btn" class="submit-btn" style="margin-top: 20px;">Скинути фільтри</button>
+        </aside>
+
+        <main class="content">
+            <div id="users-grid" class="users-grid"></div>
+            <div id="loader" class="loader hidden">Завантаження...</div>
+            <div id="sentinel" class="sentinel"></div>
+            <div id="pagination-info" class="pagination-info">
+                Сторінки: <span id="pagination-pages"></span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
